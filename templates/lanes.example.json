@@ -1,0 +1,43 @@
+{
+  "base_branch": "main",
+  "gate_command": "python -m unittest discover -s tests",
+  "verify_worktree": ".worktree-queue/verify",
+  "lanes": {
+    "discount": {
+      "branch": "lane/discount",
+      "worktree_path": ".claude/worktrees/discount",
+      "owned_globs": [
+        "src/**/pricing*.py",
+        "tests/**/test_pricing*.py"
+      ],
+      "env_overrides": {
+        "PORT": "8781",
+        "PULSE_DB_PATH": ".lane-state/discount.db"
+      }
+    },
+    "receipt": {
+      "branch": "lane/receipt",
+      "worktree_path": ".claude/worktrees/receipt",
+      "owned_globs": [
+        "src/**/receipts*.py",
+        "tests/**/test_receipts*.py"
+      ],
+      "env_overrides": {
+        "PORT": "8782",
+        "PULSE_DB_PATH": ".lane-state/receipt.db"
+      }
+    },
+    "webhook": {
+      "branch": "lane/webhook",
+      "worktree_path": ".claude/worktrees/webhook",
+      "owned_globs": [
+        "src/**/webhooks*.py",
+        "tests/**/test_webhooks*.py"
+      ],
+      "env_overrides": {
+        "PORT": "8783",
+        "PULSE_DB_PATH": ".lane-state/webhook.db"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-worktree-queue"
+version = "0.1.0"
+description = "Zero-dependency Python 3.12+ preflight doctor and detached merge queue for running parallel Claude Code Git worktrees safely."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+worktree-doctor = "worktree_doctor:main"
+merge-queue = "merge_queue:main"
+
+[tool.setuptools]
+py-modules = ["worktree_doctor", "merge_queue"]
